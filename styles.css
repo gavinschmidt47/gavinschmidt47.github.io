@@ -5761,3 +5761,348 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/* ========================================
+   MAFIA PORTFOLIO STYLES
+   ======================================== */
+
+.mafia-page .static-background {
+    background: linear-gradient(135deg, #090909 0%, #171717 30%, #541923 65%, #171717 85%, #090909 100%);
+    background-size: 400% 400%;
+    animation: mafiaNoir 24s ease infinite;
+}
+
+@keyframes mafiaNoir {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mafia-page .static-background {
+        animation: none;
+    }
+}
+
+.button-mafia {
+    background: linear-gradient(135deg, #541923 0%, #9d2b2b 50%, #541923 100%) !important;
+    background-size: 200% auto !important;
+    box-shadow: 0 4px 14px rgba(157, 43, 43, 0.4) !important;
+}
+.button-mafia:hover {
+    background-position: right center !important;
+    box-shadow: 0 8px 24px rgba(157, 43, 43, 0.6) !important;
+}
+
+/* Big call-to-action used on the home carousel, projects hub, and detail page */
+.mafia-play-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 1rem 2.5rem;
+    background: #9d2b2b;
+    color: #d9d1c1 !important;
+    border: 2px solid #090909;
+    border-radius: 0;
+    font-family: 'Oswald', 'Arial Narrow', Impact, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 6px 6px 0 #090909;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.mafia-play-btn:hover {
+    background: #b83434;
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 #090909;
+}
+
+.mafia-play-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 3px 3px 0 #090909;
+}
+
+.mafia-play-btn:focus-visible {
+    outline: 3px solid #d9d1c1;
+    outline-offset: 3px;
+}
+
+.mafia-play-btn-sm {
+    padding: 0.6rem 1.5rem;
+    font-size: 1.05rem;
+    box-shadow: 4px 4px 0 #090909;
+}
+
+/* Featured carousel card: the card is a div so the image, title, and play button can each be their own link */
+.featured-card-mafia {
+    background: linear-gradient(135deg, #090909 0%, #171717 55%, #541923 100%);
+    border: 2px solid #9d2b2b;
+}
+
+.featured-card-mafia .featured-image-container {
+    text-decoration: none;
+}
+
+.featured-card-mafia .featured-image {
+    object-fit: cover;
+    object-position: left center;
+}
+
+.carousel-slide .featured-card-mafia .featured-content {
+    padding: 1.25rem 1.75rem;
+}
+
+.carousel-slide .featured-card-mafia .featured-content h3 {
+    margin-bottom: 0.2rem;
+}
+
+.carousel-slide .featured-card-mafia .featured-description {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 0.75rem;
+}
+
+.featured-card-mafia .featured-title-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.featured-card-mafia .featured-title-link:hover {
+    text-decoration: underline;
+}
+
+.featured-card-mafia .featured-role {
+    color: #d9d1c1;
+}
+
+.featured-card-mafia .tag {
+    background: rgba(217, 209, 193, 0.12);
+    color: #d9d1c1;
+    border-color: rgba(217, 209, 193, 0.35);
+}
+
+.featured-card-mafia .mafia-play-btn {
+    align-self: flex-start;
+    margin-top: 0.9rem;
+    padding: 0.7rem 2rem;
+    font-size: 1.3rem;
+}
+
+/* Detail page */
+.mafia-showcase {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    line-height: 1.7;
+    color: #2c3e50;
+}
+
+.mafia-showcase .hero-section {
+    text-align: center;
+    padding: 3.5rem 1.5rem;
+    background: linear-gradient(160deg, #090909 0%, #171717 55%, #541923 100%);
+    border-bottom: 8px solid #9d2b2b;
+    border-radius: 0;
+    margin-bottom: 3rem;
+    color: #d9d1c1;
+}
+
+.mafia-showcase .mafia-title {
+    font-family: 'Oswald', 'Arial Narrow', Impact, sans-serif;
+    font-size: clamp(3.5rem, 12vw, 7rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    margin: 0 0 0.75rem 0;
+    color: #d9d1c1;
+    text-transform: uppercase;
+}
+
+.mafia-showcase .project-tagline {
+    font-family: 'Special Elite', 'Courier New', monospace;
+    font-size: 1.4rem;
+    margin: 0 auto;
+    max-width: 760px;
+    color: #d9d1c1;
+}
+
+.mafia-showcase .mafia-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 1.75rem 0 2rem 0;
+}
+
+.mafia-showcase .mafia-chip {
+    padding: 0.4rem 1rem;
+    border: 1px solid rgba(217, 209, 193, 0.4);
+    background: rgba(217, 209, 193, 0.08);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.mafia-showcase .mafia-hero-note {
+    margin: 1.5rem auto 0 auto;
+    max-width: 640px;
+    font-size: 0.95rem;
+    opacity: 0.8;
+}
+
+.mafia-showcase section {
+    margin-bottom: 4rem;
+    background: #ffffff;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+}
+
+.mafia-showcase h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 1.5rem;
+    border-bottom: 3px solid #9d2b2b;
+    padding-bottom: 0.75rem;
+}
+
+.mafia-showcase .overview-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #374151;
+}
+
+.mafia-showcase .mafia-subtext {
+    font-size: 1rem;
+    color: #4b5563;
+    margin-bottom: 0;
+}
+
+.mafia-showcase .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.mafia-showcase .gallery-item {
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mafia-showcase .gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.mafia-showcase .gallery-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-bottom: 3px solid #9d2b2b;
+}
+
+.mafia-showcase .gallery-caption {
+    margin: 0;
+    padding: 1rem;
+    text-align: center;
+    font-weight: 600;
+    color: #090909;
+    background: #efe9dc;
+}
+
+.mafia-showcase .gallery-note {
+    margin: 1.25rem 0 0 0;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: #6b7280;
+}
+
+.mafia-showcase .feature-card {
+    background: linear-gradient(to bottom right, #f6f1e6, #e9e1cf);
+    border-left-color: #9d2b2b;
+}
+
+.mafia-showcase .feature-card:hover {
+    box-shadow: 0 8px 16px rgba(157, 43, 43, 0.2);
+    border-left-color: #541923;
+}
+
+.mafia-showcase .feature-card p {
+    color: #4b5563;
+}
+
+.mafia-showcase .learning-section {
+    background: #f9fafb;
+}
+
+.mafia-showcase .learning-card {
+    border-top-color: #9d2b2b;
+}
+
+.mafia-showcase .learning-card:hover {
+    box-shadow: 0 8px 16px rgba(157, 43, 43, 0.2);
+}
+
+.mafia-showcase .mafia-dark-section {
+    background: linear-gradient(135deg, #090909 0%, #171717 55%, #541923 100%) !important;
+    color: #d9d1c1;
+}
+
+.mafia-showcase .mafia-dark-section h2 {
+    color: #d9d1c1;
+    border-bottom-color: #9d2b2b;
+}
+
+.mafia-showcase .mafia-dark-section p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #d9d1c1;
+}
+
+.mafia-showcase .mafia-cta {
+    text-align: center;
+    margin-top: 1.75rem;
+}
+
+.mafia-showcase .back-to-projects {
+    background: transparent;
+    box-shadow: none;
+}
+
+@media (max-width: 768px) {
+    .mafia-showcase {
+        padding: 1rem;
+    }
+
+    .mafia-showcase section {
+        padding: 1.5rem;
+    }
+
+    .mafia-showcase .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mafia-showcase .project-tagline {
+        font-size: 1.15rem;
+    }
+
+    .mafia-play-btn {
+        font-size: 1.3rem;
+        padding: 0.9rem 1.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .mafia-showcase h2 {
+        font-size: 1.6rem;
+    }
+}

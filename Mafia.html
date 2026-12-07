@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-C47TXLXECX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-C47TXLXECX');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Gavin Schmidt's Portfolio - Mafia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="mafia-page">
+
+    <!-- Static Background -->
+    <div class="static-background"></div>
+
+    <!-- Modern Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="header-brand">
+                <a href="index.html" class="brand-link">
+                    <span class="brand-name">Gavin Schmidt</span>
+                    <span class="brand-subtitle">Game Designer, Composer, Programmer, and Software Engineer</span>
+                </a>
+            </div>
+
+            <button class="hamburger" id="hamburger-menu" aria-label="Toggle navigation menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+
+            <nav class="main-nav" id="main-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">
+                            <span class="nav-icon">🏠</span>
+                            <span class="nav-text">Home</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="projects.html" class="nav-link">
+                            <span class="nav-icon">🎮</span>
+                            <span class="nav-text">Projects</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="experience.html" class="nav-link">
+                            <span class="nav-icon">💼</span>
+                            <span class="nav-text">Work</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="music.html" class="nav-link">
+                            <span class="nav-icon">🎵</span>
+                            <span class="nav-text">Music</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html#contact" class="nav-link">
+                            <span class="nav-icon">📧</span>
+                            <span class="nav-text">Contact</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="resume.html" class="nav-link nav-link-highlight">
+                            <span class="nav-icon">📄</span>
+                            <span class="nav-text">Resume</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="mafia-showcase">
+        <div class="hero-section">
+            <h1 class="mafia-title">Mafia</h1>
+            <p class="project-tagline">A real-time Mafia game for 4 to 30 players</p>
+            <div class="mafia-info">
+                <span class="mafia-chip">🎮 Creator</span>
+                <span class="mafia-chip">🌐 Browser Multiplayer</span>
+                <span class="mafia-chip">🤖 Built with an AI Coding Assistant</span>
+            </div>
+            <a href="https://gavinschmidt47.github.io/Mafia/" class="mafia-play-btn" target="_blank" rel="noopener noreferrer">▶ Play Mafia</a>
+            <p class="mafia-hero-note">Playable prototype. You need at least 4 players, and the server can be slow to wake up on the first connection.</p>
+        </div>
+
+        <section class="project-overview-section">
+            <h2>Overview</h2>
+            <p class="overview-text">
+                Mafia is the party game in your browser. Everyone gets a secret role, the town talks and votes
+                during the day, and roles act in private at night. An AI coding assistant wrote much of the code.
+                I decided what the game should do and checked that it actually did it.
+            </p>
+        </section>
+
+        <section class="gallery-section">
+            <h2>The Game</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="Media/Pieces/Mafia/Mafia_Opening.jpg" alt="Mafia opening discussion over a sunset city skyline with public chat">
+                    <p class="gallery-caption">Daytime chat</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="Media/Pieces/Mafia/Mafia_Night.jpg" alt="Mafia night phase with anonymous Mafia chat and kill target controls">
+                    <p class="gallery-caption">Night, with private Mafia chat</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="Media/Pieces/Mafia/Mafia_Day.jpg" alt="Mafia day vote with the vote board grouping votes by target">
+                    <p class="gallery-caption">The vote board</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="Media/Pieces/Mafia/Mafia_Lobby.jpg" alt="Mafia lobby with a room code and player list">
+                    <p class="gallery-caption">Lobby</p>
+                </div>
+            </div>
+            <p class="gallery-note">Captured in the local sandbox with simulated players.</p>
+        </section>
+
+        <section class="key-features-section">
+            <h2>Decisions I Made</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Hiding the lineup</h3>
+                    <p>At first the host picked the roles by hand. I changed that, because the host shouldn't know what's in play either. Now the server picks the roles in secret, inside limits the host sets.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>The roles</h3>
+                    <p>I asked for the whole list instead of a few starter roles: Cult, Masons, Werewolves, Jailor, Medium, Lovers, and more. I also shaped how they interact, including the order night actions resolve in. The Jailor's block goes before the Bus Driver's swap, for example.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Testing</h3>
+                    <p>There are too many roles to check by hand, so I asked for a sandbox that tests each one. We started with plain Town versus Mafia and added roles from there. I also had it add bots, so I could play through a real day instead of just clicking test buttons.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>The screen</h3>
+                    <p>I wanted chat in the middle, with a city behind it that goes from day to night. I didn't want it to look like an office app, so it got a rougher noir look.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="learning-section">
+            <h2>What I Took From It</h2>
+            <div class="learning-grid">
+                <div class="learning-card">
+                    <h3>Secrecy decides how the server works</h3>
+                    <p>Once I decided nobody sees the lineup, the server had to be in charge and send each player only what they're allowed to see. A design choice ended up deciding the architecture.</p>
+                </div>
+                <div class="learning-card">
+                    <h3>Tests matter more when you didn't write the code</h3>
+                    <p>I couldn't judge this much code by reading it. The sandbox and the automated tests were how I checked it against the rules I'd set.</p>
+                </div>
+                <div class="learning-card">
+                    <h3>Rules have to be exact</h3>
+                    <p>Who wins a tie, what order night actions happen in, and who can talk to whom all had to be decided before anything could be built.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mafia-dark-section">
+            <h2>Status</h2>
+            <p>
+                It's a prototype. Rooms are kept in memory, so they disappear if the server restarts. Showing a
+                player's role after they die and last words are in the settings but not built yet. 62 automated
+                tests pass, but they don't cover every possible mix of roles.
+            </p>
+            <div class="mafia-cta">
+                <a href="https://gavinschmidt47.github.io/Mafia/" class="mafia-play-btn" target="_blank" rel="noopener noreferrer">▶ Play Mafia</a>
+            </div>
+        </section>
+
+        <section class="back-to-projects">
+            <a href="projects.html" class="btn btn-primary">← Back to All Projects</a>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p class="footer-text">
+                © 2026 Gavin Schmidt. All rights reserved.
+            </p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <span class="footer-separator">•</span>
+                <a href="projects.html">Projects</a>
+                <span class="footer-separator">•</span>
+                <a href="music.html">Music</a>
+                <span class="footer-separator">•</span>
+                <a href="resume.html">Resume</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Script -->
+    <script src="header.js"></script>
+    <script src="lightbox.js"></script>
+</body>
+</html>
