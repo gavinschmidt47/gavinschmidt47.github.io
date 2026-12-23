@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Mafia Lobby</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <h1>Mafia</h1>
+        <p class="site-credit">Created by <a href="https://gavinschmidt47.github.io/" target="_blank" rel="noopener noreferrer">Gavin Schmidt</a></p>
+    </header>
+
+    <main>
+        <div id="status" class="status" role="status" hidden></div>
+
+        <section id="view-join" class="card">
+            <h2>Join the Game</h2>
+            <label for="name">Display name</label>
+            <input id="name" maxlength="20" autocomplete="off" placeholder="Your name">
+
+            <div class="row">
+                <button id="create-btn" class="btn btn-primary">Create Room</button>
+            </div>
+
+            <div class="divider"><span>or join with a code</span></div>
+
+            <label for="code">Room code</label>
+            <input id="code" maxlength="4" autocomplete="off" placeholder="ABCD" class="code-input">
+            <div class="row">
+                <button id="join-btn" class="btn">Join Room</button>
+            </div>
+        </section>
+
+        <section id="view-lobby" class="card" hidden>
+            <div class="lobby-top">
+                <div>
+                    <span class="label">Room code</span>
+                    <button id="copy-code" class="room-code" title="Copy invite link"></button>
+                </div>
+                <button id="leave-btn" class="btn btn-small">Leave</button>
+            </div>
+
+            <h2>Players <span id="count"></span></h2>
+            <ul id="players" class="players"></ul>
+            <p class="rules-note">Roles are drawn secretly from the host's settings when the game starts. Each player sees only their own role.</p>
+
+            <div id="host-controls" class="host-controls" hidden>
+                <div class="host-section">
+                    <label for="max-players">Max players</label>
+                    <select id="max-players"></select>
+                </div>
+                <div class="host-section rules-section">
+                    <h3>Match Rules</h3>
+                    <p class="rules-note">Role minimums are guaranteed. Chances apply to each optional role or pair; the draw is conditioned on all limits, so final chances may differ. Citizens fill unused Town slots. Most roles are unique.</p>
+                    <p class="rules-note">The game uses the phase timers, lynch rule, no-lynch, anonymous votes, and Crier and Vigilante limits. Role reveal and last words are not implemented yet.</p>
+                    <p id="role-budget" class="role-budget" aria-live="polite"></p>
+                    <h4>Alignment Limits</h4>
+                    <div class="alignment-table-head">
+                        <span>Alignment</span>
+                        <span>Min</span>
+                        <span>Max</span>
+                    </div>
+                    <div id="alignment-list" class="alignment-list"></div>
+                    <p class="rules-note">Suggested setup uses Mafia and Town with Godfather, Mafioso, Detective and Doctor guaranteed, and randomized additional roles.</p>
+                    <button id="suggested-setup-btn" class="btn suggested-btn" disabled>Use Suggested Setup</button>
+                    <h4>Role Options</h4>
+                    <div class="role-table-head">
+                        <span>Role / alignment</span>
+                        <span>Use</span>
+                        <span>Min</span>
+                        <span>Max</span>
+                        <span>Chance</span>
+                    </div>
+                    <div class="role-list" id="role-list"></div>
+                    <div class="settings-grid general-settings">
+                        <div>
+                            <label for="day-length">Day</label>
+                            <select id="day-length">
+                                <option value="60">1 min</option>
+                                <option value="120">2 min</option>
+                                <option value="180">3 min</option>
+                                <option value="240">4 min</option>
+                                <option value="300">5 min</option>
+                                <option value="600">10 min</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="night-length">Night</label>
+                            <select id="night-length">
+                                <option value="30">30 sec</option>
+                                <option value="60">1 min</option>
+                                <option value="120">2 min</option>
+                                <option value="180">3 min</option>
+                                <option value="300">5 min</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="discussion-length">Opening</label>
+                            <select id="discussion-length">
+                                <option value="0">None</option>
+                                <option value="30">30 sec</option>
+                                <option value="60">1 min</option>
+                                <option value="120">2 min</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="lynch-mode">Lynch rule</label>
+                            <select id="lynch-mode">
+                                <option value="plurality">Plurality</option>
+                                <option value="majority">Majority</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="role-reveal">Role reveal</label>
+                            <select id="role-reveal">
+                                <option value="none">Never</option>
+                                <option value="after-death">After death</option>
+                                <option value="all">Immediately</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="crier-limit">Crier messages per game</label>
+                            <input id="crier-limit" type="number" min="0" step="1" placeholder="Unlimited">
+                        </div>
+                        <div>
+                            <label for="vigilante-ammo">Vigilante shots per game</label>
+                            <input id="vigilante-ammo" type="number" min="0" step="1" placeholder="Unlimited">
+                        </div>
+                        <label class="check-setting" for="no-lynch">
+                            <input id="no-lynch" type="checkbox">
+                            Allow no lynch
+                        </label>
+                        <label class="check-setting" for="anonymous-votes">
+                            <input id="anonymous-votes" type="checkbox">
+                            Anonymous votes
+                        </label>
+                        <label class="check-setting" for="last-words">
+                            <input id="last-words" type="checkbox">
+                            Last words
+                        </label>
+                    </div>
+                    <button id="save-settings-btn" class="btn btn-primary save-settings">Save Rules</button>
+                </div>
+            </div>
+
+            <p id="start-hint" class="hint"></p>
+            <div class="row">
+                <button id="ready-btn" class="btn">Ready</button>
+                <button id="start-btn" class="btn btn-primary" hidden>Start Game</button>
+            </div>
+        </section>
+
+        <section id="view-started" class="game-screen" hidden>
+            <div class="game-scene" aria-hidden="true">
+                <div class="scene-sky"></div>
+                <div class="scene-orb"></div>
+                <div class="scene-haze"></div>
+                <svg class="scene-city" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice">
+                    <path class="city-back" d="M0 700V310h65v-48h72v52h36V225h70v-44h44v113h48V250h85v-67h70v99h50V158h72v-55h24v55h68v121h42V227h63v-38h55v100h42V201h77v-58h41v58h50v111h38v-80h95v62h48V187h52v-43h29v43h59v110h57v-46h64v60h39v389z"/>
+                    <path class="city-front" d="M0 700V415h78v-76h148v31h53v-91h110v79h49v-36h102v85h59v-69h83v-44h85v92h59V248h104v49h50v99h48v-52h112v-71h91v121h56v-42h85v56h50v292z"/>
+                    <g class="city-windows">
+                        <path d="M98 371h14v22H98zm36 0h14v22h-14zm37 0h14v22h-14zM303 312h14v23h-14zm37 0h14v23h-14zm-37 47h14v23h-14zm37 0h14v23h-14zM630 369h15v24h-15zm39 0h15v24h-15zm39 0h15v24h-15zM851 282h16v25h-16zm39 0h16v25h-16zm-39 49h16v25h-16zm39 0h16v25h-16zM1160 307h14v23h-14zm37 0h14v23h-14zm-37 46h14v23h-14z"/>
+                    </g>
+                    <path class="city-street" d="M0 552l1600-31v179H0z"/>
+                    <path class="city-lines" d="M0 183c330 126 774 120 1600-30M0 199c421 120 900 106 1600-34M205 126v290M1361 106v326"/>
+                </svg>
+                <div class="scene-grain"></div>
+            </div>
+            <div class="game-shell">
+                <header class="game-topbar">
+                    <div class="game-brand">MAFIA <span>/ THE CITY</span></div>
+                    <div class="game-phase-block">
+                        <span class="game-kicker">CURRENT PHASE</span>
+                        <h2 id="game-phase"></h2>
+                    </div>
+                    <p id="game-timer" class="game-timer"></p>
+                    <p id="game-role" class="game-role"></p>
+                    <p class="game-credit">Created by <a href="https://gavinschmidt47.github.io/" target="_blank" rel="noopener noreferrer">Gavin Schmidt</a></p>
+                    <button id="game-leave-btn" class="btn btn-small">Leave</button>
+                </header>
+                <div class="game-layout">
+                    <div class="game-stage">
+                        <div class="game-announcements" id="game-announcements">
+                            <span id="game-event-kicker" class="game-event-kicker"></span>
+                            <h3 id="game-event-title" class="game-event-title"></h3>
+                            <p id="game-notice" class="game-notice" aria-live="polite"></p>
+                            <p id="game-private-notice" class="game-private-notice" aria-live="polite" hidden></p>
+                        </div>
+                        <div class="game-conversations">
+                            <div id="game-discussion" class="game-chat">
+                                <div class="chat-heading"><span>01 / PUBLIC CHANNEL</span><h3>Discussion</h3></div>
+                                <ul id="game-messages" aria-live="polite"></ul>
+                                <form id="game-chat-form">
+                                    <label for="game-chat-input" class="visually-hidden">Message</label>
+                                    <input id="game-chat-input" maxlength="300" autocomplete="off" placeholder="Say something to the town...">
+                                    <button class="btn" type="submit">Send</button>
+                                </form>
+                            </div>
+                            <div id="game-private-chats" class="game-private-chats"></div>
+                        </div>
+                    </div>
+                    <aside class="game-sidebar" aria-label="Game controls">
+                        <div class="sidebar-heading"><span>YOUR NEXT MOVE</span><strong>Case file</strong></div>
+                        <div id="game-action" hidden>
+                            <label id="game-target-label" for="game-target"></label>
+                            <select id="game-target"></select>
+                            <button id="game-action-btn" class="btn btn-primary"></button>
+                        </div>
+                        <p id="game-action-hint"></p>
+                        <div id="expanded-controls"></div>
+                        <details class="game-details">
+                            <summary>Players <span id="game-player-count"></span></summary>
+                            <ul id="game-players" class="players"></ul>
+                        </details>
+                        <section id="game-votes" class="vote-board" aria-labelledby="vote-board-title" hidden>
+                            <div class="vote-board-heading">
+                                <div><span>THE COUNT</span><h3 id="vote-board-title">Votes</h3></div>
+                                <span id="game-vote-status"></span>
+                            </div>
+                            <ul id="game-vote-list"></ul>
+                        </section>
+                        <button id="back-btn" class="btn" hidden>Return to Lobby</button>
+                    </aside>
+                </div>
+            </div>
+            <div id="game-feedback" class="game-feedback" role="status" aria-live="polite" hidden></div>
+        </section>
+    </main>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="config.js"></script>
+    <script src="expanded-controls.js"></script>
+    <script src="lobby.js"></script>
+</body>
+</html>
