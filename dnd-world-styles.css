@@ -1,0 +1,743 @@
+/* ========================================
+   D&D WORLD STYLESHEET - SEPARATE IDENTITY
+   Go'ktcat Fantasy World
+   ======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Global Styles */
+body {
+    font-family: 'Crimson Text', 'Cinzel', 'Georgia', serif;
+    background-color: #0f0e0c;
+    color: #3d3025;
+    line-height: 1.6;
+}
+
+/* Background */
+.world-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(135deg, #1a1715 0%, #0f0e0c 50%, #1a1715 100%);
+    background-attachment: fixed;
+}
+
+/* ========================================
+   HEADER STYLES
+   ======================================== */
+
+.fantasy-header {
+    background: linear-gradient(135deg, #2a2419 0%, #3d3025 50%, #2a2419 100%);
+    border-bottom: 3px solid #8b7355;
+    padding: 2rem 1rem;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+.fantasy-header::before {
+    content: '✦ ✦ ✦';
+    display: block;
+    color: #d4a574;
+    font-size: 1.2rem;
+    letter-spacing: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.world-title h1 {
+    font-size: 3rem;
+    color: #d4a574;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.5rem;
+    font-weight: normal;
+}
+
+.world-motto {
+    font-size: 1.1rem;
+    color: #a89968;
+    font-style: italic;
+    letter-spacing: 0.05em;
+}
+
+.world-nav {
+    margin-top: 1.5rem;
+}
+
+.nav-btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background-color: #3d3025;
+    color: #d4a574;
+    border: 1px solid #8b7355;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.nav-btn:hover {
+    background-color: #4a3a30;
+    color: #e8c590;
+    border-color: #a89968;
+    text-shadow: 0 0 10px rgba(212, 165, 116, 0.5);
+}
+
+/* ========================================
+   PARCHMENT BOX STYLES
+   ======================================== */
+
+.parchment-box {
+    background-color: #f5e6d3;
+    color: #3d3025;
+    padding: 2rem;
+    margin: 1.5rem 0;
+    border: 2px solid #8b7355;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    position: relative;
+}
+
+.parchment-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(139, 115, 85, 0.03) 2px, rgba(139, 115, 85, 0.03) 4px),
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(139, 115, 85, 0.03) 2px, rgba(139, 115, 85, 0.03) 4px);
+    pointer-events: none;
+    border-radius: 2px;
+}
+
+.parchment-box > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ========================================
+   MAIN CONTAINER
+   ======================================== */
+
+.world-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+/* ========================================
+   WORLD SUMMARY
+   ======================================== */
+
+.world-summary {
+    margin: 2rem 0;
+}
+
+.world-summary h2 {
+    font-size: 1.8rem;
+    color: #3d3025;
+    margin-bottom: 1rem;
+    text-align: center;
+    letter-spacing: 0.1em;
+}
+
+.world-summary p {
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    text-align: justify;
+}
+
+.world-summary strong {
+    color: #8b7355;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* ========================================
+   SECTION TITLES
+   ======================================== */
+
+.section-title {
+    font-size: 2rem;
+    color: #d4a574;
+    text-align: center;
+    margin: 2.5rem 0 1.5rem;
+    letter-spacing: 0.15em;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    text-transform: uppercase;
+}
+
+/* ========================================
+   TIMELINE SECTION
+   ======================================== */
+
+.timeline-section {
+    margin: 3rem 0;
+}
+
+.timeline {
+    position: relative;
+    padding: 2rem 0;
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    padding-bottom: 1rem;
+}
+
+/* Timeline scrollbar styling */
+.timeline::-webkit-scrollbar {
+    height: 6px;
+}
+
+.timeline::-webkit-scrollbar-track {
+    background: rgba(139, 115, 85, 0.1);
+}
+
+.timeline::-webkit-scrollbar-thumb {
+    background: #8b7355;
+    border-radius: 3px;
+}
+
+.timeline::-webkit-scrollbar-thumb:hover {
+    background: #d4a574;
+}
+
+.timeline::before {
+    content: none;
+}
+
+.age-entry {
+    margin-bottom: 0;
+    display: block;
+    flex-shrink: 0;
+    width: 300px;
+    position: relative;
+}
+
+.age-entry:nth-child(odd) .age-content {
+    margin-left: 0;
+    margin-right: 0;
+    padding-right: 1.5rem;
+    text-align: left;
+}
+
+.age-entry:nth-child(even) .age-content {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 1.5rem;
+    text-align: left;
+}
+
+.age-marker {
+    position: absolute;
+    left: 0;
+    transform: none;
+    width: 12px;
+    height: 12px;
+    background-color: #f5e6d3;
+    border: 3px solid #8b7355;
+    border-radius: 50%;
+    margin-top: 0;
+    z-index: 2;
+    top: 20px;
+}
+
+.age-content {
+    width: 100%;
+    background-color: #f5e6d3;
+    padding: 1.5rem;
+    padding-left: 2.5rem;
+    border: 2px solid #8b7355;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+}
+
+.age-content h3 {
+    font-size: 1.3rem;
+    color: #3d3025;
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.05em;
+}
+
+.age-period {
+    font-size: 0.85rem;
+    color: #8b7355;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.8rem;
+}
+
+.age-text {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #3d3025;
+}
+
+/* ========================================
+   REGIONS SECTION
+   ======================================== */
+
+.regions-section {
+    margin: 3rem 0;
+}
+
+/* Region Navigation */
+.region-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background-color: rgba(45, 40, 35, 0.6);
+    border: 2px solid #8b7355;
+}
+
+.region-btn {
+    padding: 0.75rem 1.5rem;
+    background-color: #3d3025;
+    color: #d4a574;
+    border: 2px solid #8b7355;
+    font-family: 'Crimson Text', 'Cinzel', serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+
+.region-btn:hover {
+    background-color: #4a3a30;
+    color: #e8c590;
+    border-color: #a89968;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.region-btn:active {
+    transform: translateY(0);
+}
+
+.region-btn.active {
+    background-color: #d4a574;
+    color: #2a2419;
+    border-color: #d4a574;
+    text-shadow: none;
+}
+
+/* Region Panels */
+.region-panel {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.region-panel.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.region-name {
+    font-size: 2rem;
+    color: #3d3025;
+    margin-bottom: 0.3rem;
+    text-align: center;
+    letter-spacing: 0.1em;
+}
+
+.region-title {
+    font-size: 1.1rem;
+    color: #8b7355;
+    text-align: center;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+}
+
+/* Region Grid Layout */
+.region-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    align-items: start;
+}
+
+.region-map {
+    background-color: #3d3025;
+    border: 3px solid #8b7355;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+}
+
+.map-placeholder {
+    font-size: 4rem;
+    color: #d4a574;
+    opacity: 0.5;
+}
+
+/* Region Info */
+.info-block {
+    margin-bottom: 1.5rem;
+}
+
+.info-block:last-child {
+    margin-bottom: 0;
+}
+
+.info-block h4 {
+    font-size: 1rem;
+    color: #3d3025;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+    border-bottom: 2px solid #d4a574;
+    padding-bottom: 0.5rem;
+}
+
+.info-block p {
+    font-size: 0.95rem;
+    color: #3d3025;
+    line-height: 1.6;
+}
+
+.info-block ul {
+    list-style: none;
+    font-size: 0.95rem;
+}
+
+.info-block li {
+    padding: 0.5rem 0;
+    color: #3d3025;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.info-block li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: #8b7355;
+    font-weight: bold;
+}
+
+.info-block strong {
+    color: #8b7355;
+    font-weight: normal;
+}
+
+/* Region Updates/News */
+.region-updates {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 2px solid #d4a574;
+}
+
+.region-updates h4 {
+    font-size: 1rem;
+    color: #3d3025;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+}
+
+.news-entry {
+    background-color: rgba(212, 165, 116, 0.1);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-left: 3px solid #d4a574;
+}
+
+.news-date {
+    font-size: 0.85rem;
+    color: #8b7355;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.3rem;
+    display: block;
+}
+
+.news-title {
+    font-size: 1rem;
+    color: #3d3025;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.news-text {
+    font-size: 0.9rem;
+    color: #3d3025;
+    line-height: 1.6;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+.world-footer {
+    text-align: center;
+    margin: 3rem 0 2rem;
+}
+
+.footer-link {
+    color: #d4a574;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.footer-link:hover {
+    color: #e8c590;
+    text-shadow: 0 0 10px rgba(212, 165, 116, 0.5);
+}
+
+.footer-text {
+    color: #8b7355;
+    font-style: italic;
+    margin-top: 1rem;
+    font-size: 0.95rem;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 1024px) {
+    .timeline::before {
+        left: 20px;
+    }
+
+    .age-entry:nth-child(odd) .age-content,
+    .age-entry:nth-child(even) .age-content {
+        margin-left: 50px !important;
+        margin-right: 0 !important;
+        padding-left: 1.5rem !important;
+        padding-right: 0 !important;
+        text-align: left !important;
+    }
+
+    .age-marker {
+        left: 15px;
+    }
+
+    .region-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .region-map {
+        min-height: 250px;
+    }
+}
+
+@media (max-width: 768px) {
+    .fantasy-header {
+        padding: 1.5rem 1rem;
+    }
+
+    .world-title h1 {
+        font-size: 2.2rem;
+    }
+
+    .world-motto {
+        font-size: 1rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .parchment-box {
+        padding: 1.5rem;
+        margin: 1rem 0;
+    }
+
+    .region-nav {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .region-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .timeline {
+        padding: 1.5rem 0;
+        gap: 1rem;
+    }
+
+    .age-entry {
+        width: 280px;
+    }
+
+    .age-content {
+        padding: 1rem 1rem 1rem 2rem;
+        min-height: 200px;
+    }
+
+    .age-marker {
+        left: 0;
+        width: 12px;
+        height: 12px;
+        border-width: 2px;
+        top: 15px;
+    }
+
+    .timeline::before {
+        display: none;
+    }
+
+    .age-entry:nth-child(odd) .age-content,
+    .age-entry:nth-child(even) .age-content {
+        margin-left: 0;
+        padding-left: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .world-title h1 {
+        font-size: 1.8rem;
+        letter-spacing: 0.08em;
+    }
+
+    .world-motto {
+        font-size: 0.9rem;
+    }
+
+    .parchment-box {
+        padding: 1rem;
+        margin: 0.75rem 0;
+        border-width: 1px;
+    }
+
+    .section-title {
+        font-size: 1.2rem;
+        margin: 1.5rem 0 1rem;
+    }
+
+    .world-summary p {
+        font-size: 0.9rem;
+        text-align: left;
+    }
+
+    .age-entry {
+        width: 280px;
+    }
+
+    .age-content {
+        padding: 1rem;
+        padding-left: 2rem;
+        border-width: 1px;
+        min-height: 200px;
+    }
+
+    .age-content h3 {
+        font-size: 1.1rem;
+    }
+
+    .age-text {
+        font-size: 0.9rem;
+    }
+
+    .timeline::before {
+        display: none;
+    }
+
+    .age-entry:nth-child(odd) .age-content,
+    .age-entry:nth-child(even) .age-content {
+        margin-left: 0;
+        padding-left: 2rem;
+    }
+
+    .age-marker {
+        left: 0;
+        width: 12px;
+        height: 12px;
+        border-width: 2px;
+        top: 15px;
+    }
+
+    .region-name {
+        font-size: 1.5rem;
+    }
+
+    .region-title {
+        font-size: 0.95rem;
+    }
+
+    .info-block h4 {
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .info-block p,
+    .info-block li {
+        font-size: 0.9rem;
+    }
+
+    .news-entry {
+        padding: 0.75rem;
+    }
+
+    .news-title {
+        font-size: 0.95rem;
+    }
+
+    .news-text {
+        font-size: 0.85rem;
+    }
+}
+
+/* ========================================
+   PRINT STYLES
+   ======================================== */
+
+@media print {
+    .fantasy-header,
+    .world-nav,
+    .nav-btn {
+        display: none;
+    }
+
+    .parchment-box {
+        page-break-inside: avoid;
+        box-shadow: none;
+    }
+
+    .region-panel {
+        page-break-inside: avoid;
+    }
+}
